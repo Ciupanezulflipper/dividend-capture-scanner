@@ -183,7 +183,7 @@ Do not change:
 
 2026-11-30 founder-approved research direction: see [QuantisNow financial investigator decision and workflow](docs/DECISION_2026-11-30_QUANTISNOW_RESEARCH_PILOT.md). Qualification closed after five reported calls (partial pass); selective research approved, maximum 10 calls per month and two per stock investigation, free only. SEC originals govern facts. No repeat qualification or unattended production integration. Historical runtime snapshot above has not been refreshed.
 
-November 30 performance study completed within available data coverage. The corrected offline evaluator is under founder review in this change. Resolve only the EA/VZ data-quality exclusions using existing evidence first; allow four pending signals to mature naturally. No repeat full-cohort retrieval, no threshold changes, and no production deployment.
+November 30 performance study completed and PR #31 merged. The [offline swing-trade lifecycle evaluation](docs/DQP_SWING_LIFECYCLE_2026-11-30.md) reuses the saved evidence, with seven exploratory exit scenarios, 41/41 focused tests, and all 294 scenario rows independently checked. No tested stop combination demonstrated positive mean net returns; +5% without a stop was modestly positive but underperformed same-window gross SPY after assumed costs. Research only; do not adopt any tested rule. Resolve only EA/VZ data-quality exclusions using existing evidence first; allow four pending signals to mature naturally. No repeat full-cohort retrieval, no threshold changes, and no production deployment.
 
 Track prospective/current cases normally, including APD, ITW and INVH.
 
