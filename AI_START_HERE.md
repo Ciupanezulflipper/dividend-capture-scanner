@@ -179,6 +179,8 @@ Do not change:
 
 ## Next high-value task
 
+2026-11-30 research direction: see [QuantisNow SEC research pilot](docs/DECISION_2026-11-30_QUANTISNOW_RESEARCH_PILOT.md). This is an isolated, budget-capped research pilot pending OAuth and live validation; production remains on hold for this integration. The historical runtime snapshot above has not been refreshed.
+
 Begin the performance study on the frozen delivered history while production continues unchanged.
 
 Track prospective/current cases normally, including APD, ITW and INVH.
