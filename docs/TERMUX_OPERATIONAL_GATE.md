@@ -33,12 +33,12 @@ The canary validates Telegram's JSON `ok: true` response through the production 
 
 ## Production invocation
 
-The current production crontab explicitly declares `CRON_TZ=UTC`, so the audit must verify UTC unless the schedule itself is intentionally changed.
+The November 30 operational export verifies `CRON_TZ=America/New_York` and `0 10 * * 1-5`; earlier UTC evidence is historical and superseded. Use the actual runtime timezone. This example includes optional mutating wake-lock and Telegram canary actions: do not run them for the next read-only acceptance check.
 
 ```bash
 python3 -m tools.termux_operational_gate \
   --expected-head <DEPLOYED_MAIN_SHA> \
-  --expected-cron-timezone UTC \
+  --expected-cron-timezone America/New_York \
   --expected-cron '0 10 * * 1-5' \
   --require-cron-arg=--daily-heartbeat \
   --require-cron-arg=--report \

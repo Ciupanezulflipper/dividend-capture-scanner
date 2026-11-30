@@ -1,6 +1,6 @@
 # DQP — AI START HERE
 
-Last reviewed: 2026-11-30. History snapshot verified November 30; last verified production implementation/runtime reconciliation September 16.
+Last reviewed: 2026-11-30. History and November runtime evidence reconciled; isolated cron startup repair passed founder-reported reboot validation. First unattended post-repair scan pending.
 
 ## Purpose
 
@@ -19,7 +19,7 @@ GitHub plus verified runtime/data evidence are authoritative. Obsidian is a know
   - `cfb2a2b77062c2da421e0ee53448539545a4678c`
   - `140f1b7905dcc8dadfaf190c03c1d7dc24470799`
 - Runtime head verified during the latest reconciliation: `140f1b7905dcc8dadfaf190c03c1d7dc24470799`.
-- Runtime worktree was clean.
+- Runtime worktree was clean in September; November 30 operational export reconfirmed runtime HEAD, not current worktree cleanliness.
 - Telegram delivery regression suite previously passed in Termux: **8/8 tests PASS**.
 - Required clean-signal Telegram messages retry only on transient `transport_error` failures, with two bounded retries after short delays.
 - Telegram API rejections are not retried.
@@ -124,7 +124,7 @@ The heartbeat label `Clean signals` means clean candidates found by that day's s
 
 Historical frozen runtime delivered/tracked history count (September 16): **27**.
 
-A read-only November 30 export verified **42** stored records, primary/last-good byte-identical, all 27 original symbols present, 15 additional symbols. See [November 30 performance evaluation](docs/DQP_PERFORMANCE_EVALUATION_2026-11-30.md): 36 usable mature, 4 pending, 2 mature data-quality exclusions. Runtime execution health and individual recent Telegram receipts were not re-audited.
+A read-only November 30 export verified **42** stored records, primary/last-good byte-identical, all 27 original symbols present, 15 additional symbols. See [November 30 performance evaluation](docs/DQP_PERFORMANCE_EVALUATION_2026-11-30.md): 36 usable mature, 4 pending, 2 mature data-quality exclusions. The separate November 30 operational audit reconciled run/Telegram evidence from November 10–30; see [startup incident](docs/INCIDENT_2026-11-30_CRON_STARTUP.md).
 
 Stored schema:
 
@@ -163,9 +163,11 @@ Portfolio-level metrics:
 
 ## Current operating decision
 
-**ENGINEERING PHASE: CLOSED (upon merge of this reconciliation)**
+**ENGINEERING RESEARCH PHASE: CLOSED — PR #33 merged**
 
-**OPERATIONS: MONITOR — current runtime health not established**
+**OPERATIONS: MONITOR — cron recovery passed reboot; unattended scan acceptance pending**
+
+**UNIVERSE: entire dynamic S&P 500 (founder approved November 30); full US-market expansion deferred.** No fixed watchlist. The 42 historical records are evaluation evidence, not the scanner universe.
 
 **RESEARCH INFRASTRUCTURE: READY; STRATEGY: UNPROVEN/HOLD**
 
@@ -187,7 +189,7 @@ Do not change:
 
 PR #31 and PR #32 merged and verified. The [offline swing-trade lifecycle evaluation](docs/DQP_SWING_LIFECYCLE_2026-11-30.md) completed seven exploratory scenarios, 41/41 focused tests, 294 independently checked rows. No tested stop combination was positive on mean net returns. The [closeout](docs/DQP_ENGINEERING_CLOSEOUT_2026-11-30.md) resolves EA archival coverage (conditional supplemental outcome only) and corroborates VZ's prior-close discrepancy (exclusion retained). Original 36-signal results frozen; four pending at November 27 cutoff. Conclusions unchanged. QuantisNow direct API HOLD (HTTP 403); no repeat qualification.
 
-Next single action: obtain evidence from the next naturally occurring scanner run (heartbeat and, if delivered, signal price freshness). Latest stored alert November 10 is not evidence that later scans failed. Allow remaining windows to mature naturally; no repeat full-cohort retrieval, no threshold changes, no production deployment or new scheduler.
+Next single action: verify the December 1 naturally scheduled scan at 10:00 New York (17:00 Bucharest), fresh run-health, heartbeat and, if a new signal appears, price observation freshness. November 10–17 and 23–24 runs succeeded, November 18–20 failed/degraded, and November 25/27/30 lacked run records in the November 30 export. Cron was found stopped, then restored under isolated supervision. Founder-reported reboot logs confirmed one supervised crond. See [incident record](docs/INCIDENT_2026-11-30_CRON_STARTUP.md). Allow remaining windows to mature naturally; no repeat full-cohort retrieval, no threshold changes, no production deployment or new scheduler.
 
 Track prospective/current cases normally, including APD, ITW and INVH.
 

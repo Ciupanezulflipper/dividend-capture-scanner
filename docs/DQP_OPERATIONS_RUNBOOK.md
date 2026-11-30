@@ -59,8 +59,7 @@ pgrep -af "crond|cron" || echo "FAIL_NO_CROND_PROCESS"
 
 ## Termux:Boot
 
-crond is started on boot by `~/.termux/boot/00-termux-services.sh` via
-termux-services. The `start-crond` script is an additional safety net.
+The November 30 incident supersedes the older boot topology: `~/.termux/boot/start-crond` was replaced on the phone to start only `runsv "$PREFIX/var/service/crond"` when no existing supervisor/cron is present, preserving the existing service and log supervision. The shared `start-services.sh` delegates to BotA's watchdog; do not start the entire shared service tree as a DQP recovery. See [incident and acceptance evidence](INCIDENT_2026-11-30_CRON_STARTUP.md). Backup of the prior script: `~/.dqp-recovery/start-crond.before-20261130`. Startup validation passed after a reported reboot; unattended scan acceptance pending. Never blindly launch bare cron or re-run recovery when an existing cron is healthy.
 
 Verify boot coverage:
 ```
