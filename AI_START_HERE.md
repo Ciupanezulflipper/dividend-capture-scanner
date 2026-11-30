@@ -1,6 +1,6 @@
 # DQP — AI START HERE
 
-Last reconciled through runtime evidence dated: 2026-09-16
+Last reviewed: 2026-11-30. History snapshot verified November 30; last verified production implementation/runtime reconciliation September 16.
 
 ## Purpose
 
@@ -130,11 +130,13 @@ Stored schema:
 
 `alerted_at, days_away, dividend_yield_pct, ex_date, ma, price, rsi, symbol`
 
-Current tracked symbols:
+Historical 27 tracked symbols (September 16):
 
 `TGT, TRV, WMB, AEE, PCAR, EA, CB, JNJ, NEE, PSA, DVN, BALL, APA, TPL, EOG, REG, TJX, FCX, HUBB, ED, ESS, FRT, OMC, WTW, APD, ITW, INVH`
 
-Data-quality note: EA, JNJ and ED have stored `dividend_yield_pct=0.0`. Preserve those historical snapshots as-is and flag them during analysis; do not rewrite history silently.
+Additional 15 symbols in the November 30 snapshot: BMY, BXP, CVX, DOC, GD, HST, JPM, MPC, MRSH, PSX, RJF, USB, VLO, VTR, VZ.
+
+Data-quality note: the November 30 export has no `dividend_yield_pct` field for EA, JNJ and ED; earlier evidence reported zero. Preserve the actual snapshots and flag missing values; do not impute or rewrite history.
 
 ## Strategy evaluation contract — LOCKED
 
@@ -161,13 +163,13 @@ Portfolio-level metrics:
 
 ## Current operating decision
 
-**ENGINEERING: HOLD**
+**ENGINEERING PHASE: CLOSED (upon merge of this reconciliation)**
 
-**OPERATIONS: MONITOR**
+**OPERATIONS: MONITOR — current runtime health not established**
 
-**STRATEGY EVALUATION: READY**
+**RESEARCH INFRASTRUCTURE: READY; STRATEGY: UNPROVEN/HOLD**
 
-No repository or strategy fix is justified by the Sep 15/16 evidence.
+No production or strategy changes justified by the completed study. See [engineering closeout and targeted EA/VZ reconciliation](docs/DQP_ENGINEERING_CLOSEOUT_2026-11-30.md).
 
 Do not change:
 
@@ -183,7 +185,9 @@ Do not change:
 
 2026-11-30 founder-approved research direction: see [QuantisNow financial investigator decision and workflow](docs/DECISION_2026-11-30_QUANTISNOW_RESEARCH_PILOT.md). Qualification closed after five reported calls (partial pass); selective research approved, maximum 10 calls per month and two per stock investigation, free only. SEC originals govern facts. No repeat qualification or unattended production integration. Historical runtime snapshot above has not been refreshed.
 
-November 30 performance study completed and PR #31 merged. The [offline swing-trade lifecycle evaluation](docs/DQP_SWING_LIFECYCLE_2026-11-30.md) reuses the saved evidence, with seven exploratory exit scenarios, 41/41 focused tests, and all 294 scenario rows independently checked. No tested stop combination demonstrated positive mean net returns; +5% without a stop was modestly positive but underperformed same-window gross SPY after assumed costs. Research only; do not adopt any tested rule. Resolve only EA/VZ data-quality exclusions using existing evidence first; allow four pending signals to mature naturally. No repeat full-cohort retrieval, no threshold changes, and no production deployment.
+PR #31 and PR #32 merged and verified. The [offline swing-trade lifecycle evaluation](docs/DQP_SWING_LIFECYCLE_2026-11-30.md) completed seven exploratory scenarios, 41/41 focused tests, 294 independently checked rows. No tested stop combination was positive on mean net returns. The [closeout](docs/DQP_ENGINEERING_CLOSEOUT_2026-11-30.md) resolves EA archival coverage (conditional supplemental outcome only) and corroborates VZ's prior-close discrepancy (exclusion retained). Original 36-signal results frozen; four pending at November 27 cutoff. Conclusions unchanged. QuantisNow direct API HOLD (HTTP 403); no repeat qualification.
+
+Next single action: obtain evidence from the next naturally occurring scanner run (heartbeat and, if delivered, signal price freshness). Latest stored alert November 10 is not evidence that later scans failed. Allow remaining windows to mature naturally; no repeat full-cohort retrieval, no threshold changes, no production deployment or new scheduler.
 
 Track prospective/current cases normally, including APD, ITW and INVH.
 
