@@ -179,7 +179,7 @@ Do not change:
 
 ## Next high-value task
 
-2026-11-30 research direction: see [QuantisNow SEC research pilot](docs/DECISION_2026-11-30_QUANTISNOW_RESEARCH_PILOT.md). This is an isolated, budget-capped research pilot pending OAuth and live validation; production remains on hold for this integration. The historical runtime snapshot above has not been refreshed.
+2026-11-30 founder-approved research direction: see [QuantisNow financial investigator decision and workflow](docs/DECISION_2026-11-30_QUANTISNOW_RESEARCH_PILOT.md). Qualification closed after five reported calls (partial pass); selective research approved, maximum 10 calls per month and two per stock investigation, free only. SEC originals govern facts. No repeat qualification or unattended production integration. Historical runtime snapshot above has not been refreshed.
 
 Begin the performance study on the frozen delivered history while production continues unchanged.
 
