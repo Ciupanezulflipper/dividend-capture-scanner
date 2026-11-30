@@ -1,6 +1,6 @@
 # QuantisNow research controller — offline foundation
 
-Status: OFFLINE CONTROLLER ONLY. Disabled by default; no live provider or production integration.
+Status: OFFLINE CONTROLLER ONLY. Disabled by default; no live provider or production integration. **Live activation HOLD:** the implemented lifetime-credit assumption conflicts with founder-reported monthly top-ups; direct API usage checks returned HTTP 403. The contract below describes current code, not verified vendor policy.
 
 Approved policy: [QuantisNow financial investigator decision](DECISION_2026-11-30_QUANTISNOW_RESEARCH_PILOT.md).
 
@@ -8,7 +8,7 @@ Approved policy: [QuantisNow financial investigator decision](DECISION_2026-11-3
 
 - `tools/quantisnow_research.py` is an independent, standard-library module. It does not import scanner, Telegram, history, network clients or scheduling code.
 - `Ledger.initialize(path, clock, quota)` explicitly creates one SQLite ledger, initially disabled. Use an ignored runtime path (for example `.runtime/quantisnow_research.sqlite3`); the parent directory must already exist. Never recreate a missing, corrupt, or uncertain live ledger from estimates. No real ledger is initialized by this implementation.
-- `Quota(month, remaining, outside_attempts)` must come from a reconciled free-account snapshot. `month` is `YYYY-MM` in Europe/Bucharest; `remaining` is actual remaining one-time free credits; `outside_attempts` is the verified current-month count not already reserved by this ledger. All other account use must be reconciled before dispatch. The reported five November qualification calls and estimated 95 remaining are not sufficient to establish a verified live snapshot. Use one authoritative ledger per account; independent ledgers or direct vendor calls bypass its protection.
+- `Quota(month, remaining, outside_attempts)` must come from a reconciled free-account snapshot. `month` is `YYYY-MM` in Europe/Bucharest; `remaining` is actual remaining one-time free credits; `outside_attempts` is the verified current-month count not already reserved by this ledger. All other account use must be reconciled before dispatch. The reported five November qualification calls and dashboard 4/10 balance do not reconcile; the former 95-credit estimate is superseded and must not be used. Use one authoritative ledger per account; independent ledgers or direct vendor calls bypass its protection.
 - `Ledger.set_enabled(True)` is an explicit operation, not a production startup action. Disabling blocks future claims and reservations; a request already reserved or in flight cannot be recalled. No background process exists.
 - `Signal(symbol, cik, alerted_at)` is the caller-supplied, preselected event (timezone-aware timestamp). The caller must verify eligibility and issuer identity. The normalized symbol, CIK and UTC timestamp form its durable deduplication key. A claim is never automatically replayed, even after a crash.
 - `investigate(ledger, signal, sec, quantis, quota=None, follow_up=False)` accepts synchronous adapters. `sec(signal, hints)` first checks free official SEC evidence, and may verify additional vendor discovery hints. `quantis(signal, purpose)` must attempt exactly one free request, without internal retries, paid access or hidden calls. The optional follow-up is explicitly requested and distinct from the initial discovery; a failed vendor request is not retried.
@@ -29,4 +29,4 @@ python -m py_compile tools/quantisnow_research.py tests/test_quantisnow_research
 
 ## Release gate
 
-Review and merge the offline module only. Before any live use, separately verify account quota and external usage, a single authoritative ledger, original SEC adapter behavior, provider licensing, and one-call/no-retry transport. Obtain founder approval for live adapter implementation/validation and any later event integration. Do not repeat the completed JNJ qualification.
+Offline module merged in PR #29; adapter module merged in PR #30. No live use authorized. Before any future founder-authorized activation, reconcile vendor quota/top-up semantics and external usage, adapt the lifetime-credit assumptions if needed, verify a single authoritative ledger, original SEC adapter behavior, licensing and one-call/no-retry transport. Obtain founder approval for live adapter implementation/validation and any later event integration. Do not repeat the completed JNJ qualification.
