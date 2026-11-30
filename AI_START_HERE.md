@@ -122,7 +122,9 @@ The heartbeat label `Clean signals` means clean candidates found by that day's s
 
 ## Frozen delivered-signal baseline
 
-Current runtime delivered/tracked history count: **27**.
+Historical frozen runtime delivered/tracked history count (September 16): **27**.
+
+A read-only November 30 export verified **42** stored records, primary/last-good byte-identical, all 27 original symbols present, 15 additional symbols. See [November 30 performance evaluation](docs/DQP_PERFORMANCE_EVALUATION_2026-11-30.md): 36 usable mature, 4 pending, 2 mature data-quality exclusions. Runtime execution health and individual recent Telegram receipts were not re-audited.
 
 Stored schema:
 
@@ -181,7 +183,7 @@ Do not change:
 
 2026-11-30 founder-approved research direction: see [QuantisNow financial investigator decision and workflow](docs/DECISION_2026-11-30_QUANTISNOW_RESEARCH_PILOT.md). Qualification closed after five reported calls (partial pass); selective research approved, maximum 10 calls per month and two per stock investigation, free only. SEC originals govern facts. No repeat qualification or unattended production integration. Historical runtime snapshot above has not been refreshed.
 
-Begin the performance study on the frozen delivered history while production continues unchanged.
+November 30 performance study completed within available data coverage. The corrected offline evaluator is under founder review in this change. Resolve only the EA/VZ data-quality exclusions using existing evidence first; allow four pending signals to mature naturally. No repeat full-cohort retrieval, no threshold changes, and no production deployment.
 
 Track prospective/current cases normally, including APD, ITW and INVH.
 
@@ -194,7 +196,7 @@ A new DQP chat should:
 1. read this file first;
 2. inspect current GitHub `main`;
 3. inspect current Termux runtime evidence before changing anything;
-4. preserve the **27-signal** delivered baseline;
+4. preserve the historical **27-signal** baseline and the separately verified **42-record** November 30 snapshot;
 5. preserve the distinction between Sep 10 failed ITW delivery and Sep 15 successful ITW delivery;
 6. avoid strategy changes until the performance study provides evidence.
 
