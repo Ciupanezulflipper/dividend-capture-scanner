@@ -1,6 +1,6 @@
 # DQP — AI START HERE
 
-Last reviewed: 2026-11-30. History and November runtime evidence reconciled; isolated cron startup repair passed founder-reported reboot validation. First unattended post-repair scan pending.
+Last reviewed: 2026-12-11. December 1–10 startup recovery accepted from runtime evidence. Private evidence export backfill verified; first unattended synchronization acceptance pending. Three separate automation requirements agreed, implementation not yet deployed.
 
 ## Purpose
 
@@ -165,7 +165,9 @@ Portfolio-level metrics:
 
 **ENGINEERING RESEARCH PHASE: CLOSED — PR #33 merged**
 
-**OPERATIONS: MONITOR — cron recovery passed reboot; unattended scan acceptance pending**
+**OPERATIONS: MONITOR — scanner startup recovery accepted; first unattended evidence synchronization pending.**
+
+**NEXT ENGINEERING PHASE: [three separate automation milestones](docs/DQP_AUTOMATION_REQUIREMENTS_2026-12-11.md).** Founder requested retrospective performance tracking, full-universe technical coverage investigation and a separately qualified exceptional non-dividend research lane. No trading authority or changes to existing dividend thresholds.
 
 **UNIVERSE: entire dynamic S&P 500 (founder approved November 30); full US-market expansion deferred.** No fixed watchlist. The 42 historical records are evaluation evidence, not the scanner universe.
 
@@ -189,7 +191,7 @@ Do not change:
 
 PR #31 and PR #32 merged and verified. The [offline swing-trade lifecycle evaluation](docs/DQP_SWING_LIFECYCLE_2026-11-30.md) completed seven exploratory scenarios, 41/41 focused tests, 294 independently checked rows. No tested stop combination was positive on mean net returns. The [closeout](docs/DQP_ENGINEERING_CLOSEOUT_2026-11-30.md) resolves EA archival coverage (conditional supplemental outcome only) and corroborates VZ's prior-close discrepancy (exclusion retained). Original 36-signal results frozen; four pending at November 27 cutoff. Conclusions unchanged. QuantisNow direct API HOLD (HTTP 403); no repeat qualification.
 
-Next single action: verify the December 1 naturally scheduled scan at 10:00 New York (17:00 Bucharest), fresh run-health, heartbeat and, if a new signal appears, price observation freshness. November 10–17 and 23–24 runs succeeded, November 18–20 failed/degraded, and November 25/27/30 lacked run records in the November 30 export. Cron was found stopped, then restored under isolated supervision. Founder-reported reboot logs confirmed one supervised crond. See [incident record](docs/INCIDENT_2026-11-30_CRON_STARTUP.md). Allow remaining windows to mature naturally; no repeat full-cohort retrieval, no threshold changes, no production deployment or new scheduler.
+Next single action: reconcile the existing evaluator's deployment interfaces and prepare an isolated offline integration candidate, with live activation gated on first unattended evidence synchronization acceptance. December 1–10 audit: seven successful scheduled runs and one network preflight failure (December 9); December 10 recovery succeeded. Technical coverage fell from 120 to 71 of 503. See [automation requirements](docs/DQP_AUTOMATION_REQUIREMENTS_2026-12-11.md). Preserve accepted historical research and incident evidence. No repeat full-cohort retrieval, strategy threshold change, or live monitoring activation without release gates.
 
 Track prospective/current cases normally, including APD, ITW and INVH.
 
