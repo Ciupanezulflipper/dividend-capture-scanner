@@ -160,3 +160,7 @@ before any strategy change is 50–100. Do not loosen out of impatience.
 **D44** Known cosmetic bug: `send_telegram()` strips underscores from heartbeat
 text (Markdown parse_mode issue). Visible in reason names e.g. `staleorpastexdate`.
 Accepted as non-blocking; fix deferred.
+
+## 2026-12-15 — P1 activation and shadow research
+
+Founder-approved requirements and decisions are consolidated in [December 15 checkpoint](docs/DQP_CHECKPOINT_2026-12-15.md). PRs #35–40 merged; P1 runtime activation reported PASS but unattended acceptance pending. Opportunity v1 registered at 17:38:14 UTC; five research improvements registered at 17:49:39 UTC. Shadow scores do not change production rules. Preserve unknown inputs and separate prospective cohorts. Full-universe data acquisition and non-dividend outcome tracking remain pending. D43 review threshold remains locked; no automatic trading or paid service authorized. See exact policy documents rather than duplicating their criteria.
