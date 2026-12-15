@@ -1,5 +1,13 @@
 # Dividend Scanner — Current State
 
+Last reconciled: 2026-12-15. **OPERATIONS: MONITOR; STRATEGY: UNPROVEN/HOLD.**
+
+Read the [December 15 consolidated checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-15.md) first for current facts and the next eligible action. PRs #34–40 merged and verified; P1 installed and scheduled (founder console evidence), first unattended acceptance pending December 16 after 20:30 Bucharest. 47 device records reported, 40 mature, 5 active, 2 excluded. Shadow scoring and five research improvements merged/offline validated, not automatically deployed. Actual full-universe technical coverage and P3 source/outcome integration pending. No changes to production signal rules, no paid resources, no live trades. No repeat historical analysis or manual scan.
+
+## Historical record — prior checkpoint (not current instructions)
+
+The following text is retained for historical evidence only. Any stale status, counts, next steps or scope statements are superseded by the December 15 checkpoint above; locked decisions and incident evidence remain in force.
+
 Last reconciled through runtime evidence dated: 2026-09-16
 
 > Navigation/knowledge mirror. GitHub and verified runtime/data evidence are authoritative.
