@@ -54,24 +54,36 @@ def read_json(path):
 
 
 def immutable(path, raw):
-    """Atomic no-overwrite publication, including identical replays."""
+    """Atomic no-overwrite publication by cooperating writers, without hardlinks.
+
+    A per-target exclusive lock serializes publishers. Interrupted publication
+    fails closed until an operator reconciles the lock and any temporary file.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    if path.exists():
-        if path.read_bytes() != raw:
-            raise FileExistsError("Immutable evidence conflict: " + path.name)
-        return
-    fd, temp = tempfile.mkstemp(prefix=".p1-", dir=path.parent)
+    lock = path.with_name("." + path.name + ".publish.lock")
     try:
+        lock_fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError as exc:
+        raise RuntimeError("Evidence publication locked; reconcile before retry") from exc
+    temp = None
+    try:
+        os.close(lock_fd)
+        if path.exists():
+            if path.read_bytes() != raw:
+                raise FileExistsError("Immutable evidence conflict: " + path.name)
+            return
+        fd, temp = tempfile.mkstemp(prefix=".p1-", dir=path.parent)
         with os.fdopen(fd, "wb") as handle:
             handle.write(raw)
             handle.flush()
             os.fsync(handle.fileno())
-        try:
-            os.link(temp, path)
-        except FileExistsError:
+        # Only the holder of this lock may publish this destination.
+        if path.exists():
             if path.read_bytes() != raw:
-                raise
+                raise FileExistsError("Immutable evidence conflict: " + path.name)
+            return
+        os.replace(temp, path)
         if os.name == "posix":
             fd_dir = os.open(path.parent, os.O_RDONLY)
             try:
@@ -79,7 +91,9 @@ def immutable(path, raw):
             finally:
                 os.close(fd_dir)
     finally:
-        Path(temp).unlink(missing_ok=True)
+        if temp is not None:
+            Path(temp).unlink(missing_ok=True)
+        lock.unlink(missing_ok=True)
 
 
 def save_json(path, value):
