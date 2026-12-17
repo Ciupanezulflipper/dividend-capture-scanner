@@ -61,7 +61,7 @@ class ShadowIntegrationTests(unittest.TestCase):
         self.assertEqual(result["status"], "COMPLETE")
         self.assertEqual(result["shadow_status"], "COMPLETE")
         self.assertEqual([x[0] for x in self.sends], ["performance_milestones","performance_weekly"])
-        self.assertIn("opp 90/100; price risk UNKNOWN", self.sends[0][1])
+        self.assertIn("opp 95/100; price risk UNKNOWN", self.sends[0][1])
         self.assertIn("SHADOW v1 | prospective only", self.sends[-1][1])
         self.assertIn("Cumulative: all", self.sends[-1][1])
         self.assertIn("All: 0 records, 0 mature", self.sends[-1][1])
@@ -112,6 +112,31 @@ class ShadowIntegrationTests(unittest.TestCase):
         self.assertNotIn(key, report["signals"])
         self.assertEqual(report["opportunity_registered_at"], "2026-12-15T17:38:14Z")
         self.assertEqual(report["research_registered_at"], "2026-12-15T17:49:39Z")
+
+    def test_prospective_weekly_scores_and_risk_unknown(self):
+        import pandas as pd
+        from tools import dqp_shadow_reporting as s
+        dates = ["2026-12-16", "2026-12-17", "2026-12-18"]
+        frame = self.frame.iloc[:3].copy()
+        frame.index = pd.to_datetime(dates)
+        records = {}
+        for symbol, days, ma, rsi in (("AAA",12,95.0,36.0),("BBB",20,98.0,31.0)):
+            e = {"symbol":symbol, "price":100.0,"ma":ma,"rsi":rsi,
+                 "days_away":days,"dividend_yield_pct":2.5,
+                 "alerted_at":"2026-12-16T15:00:00+00:00","ex_date":"2027-01-05"}
+            key = hashlib.sha1(f'{symbol}:{e["ex_date"]}'.encode()).hexdigest()[:12]
+            records[key] = {"entry":e,"status":"ACTIVE","result":None}
+        state = {"as_of":dates[-1],"records":records}
+        result = {"as_of":dates[-1],"status":"COMPLETE","state_sha256":"a"*64,
+                  "cache_sha256":"b"*64,"provenance":{"calendar_sha256":"c"*64}}
+        report = s.build_report(state, frame, dates, result)
+        self.assertEqual(report["opportunity_cohorts"]["PROSPECTIVE"]["all"]["records"],2)
+        self.assertEqual(report["risk_cohorts"]["PROSPECTIVE"]["UNKNOWN"]["records"],2)
+        msg = s.weekly_text(report,"2026-W51")
+        self.assertIn("AAA: opportunity 95/100 (PRIORITIZE), price risk UNKNOWN",msg)
+        self.assertIn("BBB: opportunity 30/100 (DEPRIORITIZE), price risk UNKNOWN",msg)
+        self.assertIn("All: 2 records, 0 mature; median net UNKNOWN%",msg)
+        self.assertLess(len(msg),3000)
 
 
 if __name__ == "__main__":

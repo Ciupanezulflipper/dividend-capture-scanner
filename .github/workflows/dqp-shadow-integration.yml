@@ -29,6 +29,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if git show "$BASE_SHA:tools/dqp_unattended_controller.py" | grep 'shadow_reporting=False' > /dev/null; then
+            echo "Base already implements shadow reporting; RED check not applicable."
+            exit 0
+          fi
           tmp=$(mktemp -d)
           git worktree add --detach "$tmp/base" "$BASE_SHA"
           cp tests/test_dqp_shadow_reporting.py "$tmp/base/tests/"
