@@ -1,12 +1,12 @@
 # DQP — AI START HERE
 
-Last reconciled: 2026-12-15. **OPERATIONS: MONITOR; STRATEGY: UNPROVEN/HOLD.**
+Last reconciled: 2026-12-17. **OPERATIONS: MONITOR; STRATEGY: UNPROVEN/HOLD.**
 
-Read the [December 15 consolidated checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-15.md) first for current facts and the next eligible action. PRs #34–40 merged and verified; P1 installed and scheduled (founder console evidence), first unattended acceptance pending December 16 after 20:30 Bucharest. 47 device records reported, 40 mature, 5 active, 2 excluded. Shadow scoring and five research improvements merged/offline validated, not automatically deployed. Actual full-universe technical coverage and P3 source/outcome integration pending. No changes to production signal rules, no paid resources, no live trades. No repeat historical analysis or manual scan.
+Read the [December 17 consolidated checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-17.md) first for current facts and next eligible action. Preserve the [December 15 checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-15.md) as historical evidence. PR #42 merged; GitHub Actions validation SUCCESS. Live P1 evaluation, milestone delivery and private archive artifact integrity verified; scheduler attribution and natural weekly delivery still open. 49 verified history records through December 16 (40 mature, 5 active at prior evaluation cutoff, 2 new awaiting evaluation, 2 excluded). Shadow integration merged, **not deployed**. Next action: checksummed Samsung deployment into existing r2 release when accessible, then natural acceptance. Full remote shadow reporting, full-universe technical data and P3 source/outcome integration pending. No production rule change, new schedule, paid resources or actual trades. No repeat historical analysis or manual scan.
 
 ## Historical record — prior checkpoint (not current instructions)
 
-The following text is retained for historical evidence only. Any stale status, counts, next steps or scope statements are superseded by the December 15 checkpoint above; locked decisions and incident evidence remain in force.
+The following text is retained for historical evidence only. Any stale status, counts, next steps or scope statements are superseded by the December 17 checkpoint above; locked decisions and incident evidence remain in force.
 
 Last reviewed: 2026-12-11. December 1–10 startup recovery accepted from runtime evidence. Private evidence export backfill verified; first unattended synchronization acceptance pending. Three separate automation requirements agreed, implementation not yet deployed.
 
