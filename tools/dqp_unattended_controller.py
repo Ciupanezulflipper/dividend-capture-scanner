@@ -366,7 +366,8 @@ def attempt_notification(root, keys, kind, cutoff, message, send):
                "status_code": code, "outcome": label})
 
 
-def notify(root, state, seed_state, cutoff, weekly_key, send, evaluation_status):
+def notify(root, state, seed_state, cutoff, weekly_key, send, evaluation_status,
+           shadow=None, shadow_unavailable=False):
     seen, outcomes = delivery_inventory(root)
     if send is None:
         return "UNCONFIRMED" if "UNCONFIRMED" in outcomes else "DISABLED"
@@ -381,7 +382,12 @@ def notify(root, state, seed_state, cutoff, weekly_key, send, evaluation_status)
         suffix = ""
         if event["kind"] == "t20":
             suffix = " total " + html.escape(rec["result"]["dividend_adjusted_t20_return_pct"]) + "%"
-        pending.append((event_key, f"{symbol}: {kind}{suffix} ({event['session']}, day {event['trading_days']})"))
+        if shadow is not None:
+            from tools.dqp_shadow_reporting import milestone_suffix
+            shadow_suffix = milestone_suffix(shadow, event["signal_key"])
+        else:
+            shadow_suffix = " | shadow unavailable" if shadow_unavailable else ""
+        pending.append((event_key, f"{symbol}: {kind}{suffix} ({event['session']}, day {event['trading_days']})" + shadow_suffix))
     # Bounded batches; intent keys survive restarts, including ambiguous delivery.
     for i in range(0, len(pending), 25):
         batch = pending[i:i + 25]
@@ -409,6 +415,15 @@ def notify(root, state, seed_state, cutoff, weekly_key, send, evaluation_status)
                        f"Median total return: {fmt(metrics['median_total_return_pct'])}%\n"
                        f"Median excess vs SPY: {fmt(metrics['median_total_excess_pp'])} pp\n"
                        "Hypothetical signal returns; strategy HOLD; no actual trades.")
+            if shadow is not None:
+                from tools.dqp_shadow_reporting import weekly_text
+                extension = weekly_text(shadow, weekly_key)
+                if len(message) + len(extension) <= 3900:
+                    message += extension
+                else:
+                    message += "\nShadow report available privately on device; detail exceeds message limit."
+            elif shadow_unavailable:
+                message += "\nShadow report unavailable; core evaluation preserved."
             attempt_notification(root, [key], "performance_weekly", cutoff, message, send)
     _, outcomes = delivery_inventory(root)
     return "UNCONFIRMED" if "UNCONFIRMED" in outcomes else ("DELIVERED" if outcomes else "NO_NEW_EVENTS")
@@ -468,15 +483,44 @@ def export_ready(root, result, state, delivery_status):
     return rel
 
 
-def finish_cycle(root, result, state, seed_state, cutoff, weekly_key, send):
-    # Reserve room for evidence and notification journals before sending.
-    guard_capacity(root, 2 * len(json_bytes(state)) + 128 * 1024)
-    status = notify(root, state, seed_state, cutoff, weekly_key, send, result["status"])
+def finish_cycle(root, result, state, seed_state, cutoff, weekly_key, send,
+                 shadow_reporting=False, cache=None, sessions=None):
+    # Keep the existing evaluation/delivery/export schema and journal intact.
+    reserve = 2 * len(json_bytes(state)) + 128 * 1024
+    guard_capacity(root, reserve)
+    shadow = None
+    extra = {}
+    if shadow_reporting:
+        try:
+            from tools.dqp_shadow_reporting import build_report
+            shadow = build_report(state, cache, sessions, result)
+            raw = gzip.compress(json_bytes(shadow), mtime=0)
+            if len(raw) > 512 * 1024:
+                raise ValueError("Shadow report size limit")
+            rel = "shadow-reports/" + cutoff + "/" + digest(raw) + ".json.gz"
+            path = root / rel
+            # Reserve core P1 capacity; shadow reports have their own bounded budget.
+            size = sum(p.stat().st_size for p in (root / "shadow-reports").rglob("*")
+                       if p.is_file())
+            added = 0 if path.exists() else len(raw)
+            if size + added > 8 * 1024 * 1024:
+                raise RuntimeError("Shadow storage limit")
+            guard_capacity(root, reserve + added)
+            immutable(path, raw)
+            extra = {"shadow_status": "COMPLETE", "shadow_report": rel}
+        except Exception as exc:
+            # Optional research must never suppress core evaluation or Telegram.
+            # Do not log exception details (private input/transport data).
+            shadow = None
+            extra = {"shadow_status": "UNAVAILABLE", "shadow_error": type(exc).__name__}
+    status = notify(root, state, seed_state, cutoff, weekly_key, send, result["status"],
+                    shadow=shadow, shadow_unavailable=shadow_reporting and shadow is None)
     manifest = export_ready(root, result, state, status)
-    return dict(result, delivery_status=status, export_manifest=manifest)
+    return dict(result, delivery_status=status, export_manifest=manifest, **extra)
 
 
-def run_cycle(*, root, history, seed_state, seed_bars, sessions, cutoff, fetch, send=None, weekly_key=None):
+def run_cycle(*, root, history, seed_state, seed_bars, sessions, cutoff, fetch, send=None, weekly_key=None,
+              shadow_reporting=False):
     """One deterministic completed-session cycle; injected boundaries for offline fixtures."""
     root = Path(root)
     tracker.cutoff_date(cutoff)
@@ -492,7 +536,8 @@ def run_cycle(*, root, history, seed_state, seed_bars, sessions, cutoff, fetch, 
             # Verify earlier entries even on a replay; later alerts wait for next cutoff.
             tracker.reconcile(state, history)
             if result["as_of"] == cutoff:
-                return finish_cycle(root, result, state, seed_state, cutoff, weekly_key, send)
+                return finish_cycle(root, result, state, seed_state, cutoff, weekly_key, send,
+                                    shadow_reporting, cache, sessions)
         else:
             state, cache = seed_state, seed_bars
         state = tracker.reconcile(state, history)
@@ -529,7 +574,8 @@ def run_cycle(*, root, history, seed_state, seed_bars, sessions, cutoff, fetch, 
                   "state_sha256": digest(raw), "cache_sha256": sha,
                   "provenance": provenance}
         save_json(run / "evaluation.json", result)
-        return finish_cycle(root, result, new, seed_state, cutoff, weekly_key, send)
+        return finish_cycle(root, result, new, seed_state, cutoff, weekly_key, send,
+                            shadow_reporting, cache, sessions)
 
 
 def stable_history(path):
@@ -585,6 +631,7 @@ def main():
     parser.add_argument("--as-of")
     parser.add_argument("--enable-network", action="store_true")
     parser.add_argument("--enable-telegram", action="store_true")
+    parser.add_argument("--enable-shadow-reporting", action="store_true")
     args = parser.parse_args()
     root = args.private_root.resolve()
     if not root.is_relative_to((ROOT / ".runtime").resolve()) or root == (ROOT / ".runtime").resolve():
@@ -609,11 +656,12 @@ def main():
     result = run_cycle(root=root, history=stable_history(args.history), seed_state=state,
                        seed_bars=frame, sessions=calendar["sessions"], cutoff=cutoff,
                        fetch=provider_fetch if args.enable_network else None, send=send,
-                       weekly_key=weekly)
+                       weekly_key=weekly, shadow_reporting=args.enable_shadow_reporting)
     print(json.dumps({"as_of": cutoff, "status": result["status"],
                       "delivery_status": result["delivery_status"], "summary": result["summary"],
-                      "export_manifest": result["export_manifest"]},
-                     sort_keys=True))
+                      "export_manifest": result["export_manifest"],
+                      **{k: result[k] for k in ("shadow_status", "shadow_report", "shadow_error")
+                         if k in result}}, sort_keys=True))
     return 0 if result["status"] == "COMPLETE" and result["delivery_status"] != "UNCONFIRMED" else 2
 
 
