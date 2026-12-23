@@ -1,12 +1,12 @@
 # DQP — AI START HERE
 
-Last reconciled: 2026-12-17. **OPERATIONS: MONITOR; STRATEGY: UNPROVEN/HOLD.**
+Last reconciled: 2026-12-23. **OPERATIONS: MONITOR / P1 DATA DEGRADED; STRATEGY: UNPROVEN/HOLD.**
 
-Read the [December 17 consolidated checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-17.md) first for current facts and next eligible action. Preserve the [December 15 checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-15.md) as historical evidence. PR #42 merged; GitHub Actions validation SUCCESS. Live P1 evaluation, milestone delivery and private archive artifact integrity verified; scheduler attribution and natural weekly delivery still open. 49 verified history records through December 16 (40 mature, 5 active at prior evaluation cutoff, 2 new awaiting evaluation, 2 excluded). Shadow integration merged, **not deployed**. Next action: checksummed Samsung deployment into existing r2 release when accessible, then natural acceptance. Full remote shadow reporting, full-universe technical data and P3 source/outcome integration pending. No production rule change, new schedule, paid resources or actual trades. No repeat historical analysis or manual scan.
+Read the [December 23 shipboard recovery checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-23.md) first. Shadow reporting installed and activated December 17 (founder device receipt), natural detailed artifact acceptance pending. Scanner recovered December 23 after three network-preflight failures; 51 history records (40 mature, 7 previously active, 2 new awaiting evaluation, 2 excluded). Latest archived P1 cutoff Dec22 DEGRADED, 32 missing symbol-session observations, one unconfirmed weekly delivery; preserve existing catch-up and no resend. Next action read-only local shadow evidence check, then natural P1 recovery. No manual scanner rerun, threshold changes, new paid services or live trades. Full remote shadow reporting, full-universe data and P3 pending. Preserve [December 17 checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-17.md) and prior evidence.
 
 ## Historical record — prior checkpoint (not current instructions)
 
-The following text is retained for historical evidence only. Any stale status, counts, next steps or scope statements are superseded by the December 17 checkpoint above; locked decisions and incident evidence remain in force.
+The following text is retained for historical evidence only. Any stale status, counts, next steps or scope statements are superseded by the December 23 checkpoint above; locked decisions and incident evidence remain in force.
 
 Last reviewed: 2026-12-11. December 1–10 startup recovery accepted from runtime evidence. Private evidence export backfill verified; first unattended synchronization acceptance pending. Three separate automation requirements agreed, implementation not yet deployed.
 
