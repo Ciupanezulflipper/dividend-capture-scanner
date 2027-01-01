@@ -1,5 +1,15 @@
 # DQP — AI START HERE
 
+Last reconciled: 2027-01-01. **OPERATIONS: MONITOR / P1 DEGRADED. STRATEGY: UNPROVEN/HOLD.**
+
+Read the [January 1 reliability checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2027-01-01.md) first. Dec24 P1 recovery and W52 weekly/milestone delivery independently verified; remote archive caught up. Dec31 P1 degraded again, 27 missing symbol-sessions, two uncertain weekly receipts preserved. Scanner Dec29 provider collapse, Dec30/31 successful recovery, Jan1 network preflight failed on market holiday. 51 records, 40 mature, 9 active, 2 excluded. Next: targeted calendar/connectivity reliability package proposal; no manual reruns, threshold changes, additional paid services or live trades. Detailed remote shadow export, risk coverage, P2/P3 remain pending.
+
+## Preserved December 23 continuity and earlier history
+
+All previous status statements are historical and superseded by the January 1 checkpoint.
+
+# DQP — AI START HERE
+
 Last reconciled: 2026-12-23. **OPERATIONS: MONITOR / P1 DATA DEGRADED; STRATEGY: UNPROVEN/HOLD.**
 
 Read the [December 23 shipboard recovery checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-23.md) first. Shadow reporting installed and activated December 17 (founder device receipt), natural detailed artifact acceptance pending. Scanner recovered December 23 after three network-preflight failures; 51 history records (40 mature, 7 previously active, 2 new awaiting evaluation, 2 excluded). Latest archived P1 cutoff Dec22 DEGRADED, 32 missing symbol-session observations, one unconfirmed weekly delivery; preserve existing catch-up and no resend. Next action read-only local shadow evidence check, then natural P1 recovery. No manual scanner rerun, threshold changes, new paid services or live trades. Full remote shadow reporting, full-universe data and P3 pending. Preserve [December 17 checkpoint](https://github.com/Ciupanezulflipper/dividend-capture-scanner/blob/main/docs/DQP_CHECKPOINT_2026-12-17.md) and prior evidence.
